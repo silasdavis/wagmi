@@ -1,15 +1,15 @@
 import { chain, testClient } from '@wagmi/test'
-import { renderHook, waitFor } from '@wagmi/test/react'
-import { expect, test } from 'vitest'
+import { renderHook } from '@wagmi/test/react'
+import { expect, test, vi } from 'vitest'
 
 import { useEstimateMaxPriorityFeePerGas } from './useEstimateMaxPriorityFeePerGas.js'
 
 test('default', async () => {
   await testClient.mainnet.restart()
 
-  const { result } = renderHook(() => useEstimateMaxPriorityFeePerGas())
+  const { result } = await renderHook(() => useEstimateMaxPriorityFeePerGas())
 
-  await waitFor(() => expect(result.current.isSuccess).toBeTruthy())
+  await vi.waitUntil(() => result.current.isSuccess, { timeout: 10_000 })
 
   const { data, ...rest } = result.current
   expect(data).toBeTypeOf('bigint')
@@ -22,6 +22,7 @@ test('default', async () => {
     "failureCount": 0,
     "failureReason": null,
     "fetchStatus": "idle",
+    "isEnabled": true,
     "isError": false,
     "isFetched": true,
     "isFetchedAfterMount": true,
@@ -36,6 +37,10 @@ test('default', async () => {
     "isRefetching": false,
     "isStale": true,
     "isSuccess": true,
+      "promise": Promise {
+        "reason": [Error: experimental_prefetchInRender feature flag is not enabled],
+        "status": "rejected",
+      },
     "queryKey": [
       "estimateMaxPriorityFeePerGas",
       {
@@ -52,11 +57,11 @@ test('parameters: chainId', async () => {
   await testClient.mainnet2.restart()
   await testClient.mainnet2.mine({ blocks: 1 })
 
-  const { result } = renderHook(() =>
+  const { result } = await renderHook(() =>
     useEstimateMaxPriorityFeePerGas({ chainId: chain.mainnet2.id }),
   )
 
-  await waitFor(() => expect(result.current.isSuccess).toBeTruthy())
+  await vi.waitUntil(() => result.current.isSuccess, { timeout: 10_000 })
 
   const { data, ...rest } = result.current
   expect(data).toBeTypeOf('bigint')
@@ -69,6 +74,7 @@ test('parameters: chainId', async () => {
     "failureCount": 0,
     "failureReason": null,
     "fetchStatus": "idle",
+    "isEnabled": true,
     "isError": false,
     "isFetched": true,
     "isFetchedAfterMount": true,
@@ -83,6 +89,10 @@ test('parameters: chainId', async () => {
     "isRefetching": false,
     "isStale": true,
     "isSuccess": true,
+      "promise": Promise {
+        "reason": [Error: experimental_prefetchInRender feature flag is not enabled],
+        "status": "rejected",
+      },
     "queryKey": [
       "estimateMaxPriorityFeePerGas",
       {
